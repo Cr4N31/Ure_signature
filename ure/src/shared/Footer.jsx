@@ -53,7 +53,7 @@ function Footer() {
       data-dark
       className="bg-[#0E0C0A] px-6 pb-8 pt-20 text-[#F5F0E6] md:px-20"
     >
-      <p className="text-center font-['Ojuju'] text-7xl tracking-[0.18em] text-[#B08D57] md:text-9xl">
+      <p className="text-center font-['Cormorant_Garamond'] text-7xl tracking-[0.18em] text-[#B08D57] md:text-9xl">
         URÈ
       </p>
 

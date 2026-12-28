@@ -24,9 +24,9 @@ export default function PageTransition() {
         timers.current.push(window.setTimeout(() => {
           setPhase('');
           busy.current = false;
-        }, 850));
-      }, 150));
-    }, 850));
+        }, 360));
+      }, 60));
+    }, 360));
   }, [navigate]);
 
   useEffect(() => {

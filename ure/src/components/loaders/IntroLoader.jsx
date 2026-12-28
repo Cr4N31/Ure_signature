@@ -4,7 +4,7 @@ import VineArt from './VineArt';
 
 export default function IntroLoader({ onComplete }) {
   useEffect(() => {
-    const timer = window.setTimeout(onComplete, 4600);
+    const timer = window.setTimeout(onComplete, 2400);
     return () => window.clearTimeout(timer);
   }, [onComplete]);
   return <div className="intro-loader" aria-label="Urè introduction" role="status">

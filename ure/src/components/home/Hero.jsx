@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 const corners = [
   { at: "left-0 top-0", art: "curl" },
   { at: "right-0 bottom-0 rotate-180", art: "curl" },
@@ -85,13 +85,13 @@ function Hero() {
         <Uli key={c.at} art={c.art} className={c.at} />
       ))}
 
-      <h1 className="hero-reveal relative max-w-4xl font-['Ojuju'] text-[clamp(2.625rem,7vw,6rem)] leading-[1.15] tracking-[-0.02em]">
+      <h1 className="hero-reveal relative max-w-4xl font-['Cormorant_Garamond'] text-[clamp(2.625rem,7vw,6rem)] font-semibold leading-[1.15] tracking-[-0.06em]">
         Handcrafted pieces for everyday living.
       </h1>
 
       <Link
         to="/shop"
-        className="hero-reveal hero-reveal-button relative inline-flex min-h-[52px] items-center bg-[#0E0C0A] px-8 text-[#B08D57] hover:underline"
+        className="hero-reveal hero-reveal-button relative inline-flex min-h-[52px] items-center bg-[#0E0C0A] px-8 text-[#B08D57] hover:bg-transparent border border-black hover:text-black duration-150 transition-all"
       >
         Shop the collection
       </Link>

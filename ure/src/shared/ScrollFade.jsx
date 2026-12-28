@@ -1,32 +1,36 @@
 import { useEffect, useRef } from "react";
 
-// Fades the background from brass to ivory as the second child scrolls in.
 function ScrollFade({ children }) {
   const ref = useRef(null);
 
   useEffect(() => {
+    const element = ref.current;
+    const next = element?.children[1];
+    if (!next) return;
+    let frame = 0;
+    let previous = -1;
     const update = () => {
-      const next = ref.current?.children[1];
-      if (!next) return;
-      const raw = 1 - next.getBoundingClientRect().top / window.innerHeight;
-      const progress = Math.min(Math.max(raw, 0), 1);
-      ref.current.style.backgroundColor = `color-mix(in srgb, #F5F0E6 ${progress * 100}%, #B08D57)`;
+      frame = 0;
+      const progress = Math.round(Math.min(Math.max(1 - next.getBoundingClientRect().top / window.innerHeight, 0), 1) * 100);
+      if (progress !== previous) {
+        element.style.backgroundColor = `color-mix(in srgb, #F5F0E6 ${progress}%, #B08D57)`;
+        previous = progress;
+      }
     };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  return (
-    <div ref={ref} className="relative isolate bg-[#B08D57]">
-      {children}
-    </div>
-  );
+  return <div ref={ref} className="relative isolate bg-[#B08D57]">{children}</div>;
 }
 
 export default ScrollFade;

@@ -22,7 +22,7 @@ function Newsletter({ onSubscribe }) {
   return (
     <section className="px-6 py-28 text-center text-[#0E0C0A]">
       <div className="mx-auto max-w-md">
-        <h2 className="font-['Ojuju'] text-3xl">Notes from urè.</h2>
+        <h2 className="font-['Cormorant_Garamond'] text-3xl">Notes from urè.</h2>
         <p className="mt-3 text-sm leading-relaxed">
           Occasional letters about new pieces, the people who make them and
           what's inspiring us in Abuja.

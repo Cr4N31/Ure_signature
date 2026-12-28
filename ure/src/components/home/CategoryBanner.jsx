@@ -1,5 +1,10 @@
-import { Link } from 'react-router-dom';
-function CategoryBanner({ title, image, href = `/shop/${title.toLowerCase()}`, position = "center" }) {
+import { Link } from "react-router-dom";
+function CategoryBanner({
+  title,
+  image,
+  href = `/shop/${title.toLowerCase()}`,
+  position = "center",
+}) {
   return (
     <section
       data-dark
@@ -9,6 +14,7 @@ function CategoryBanner({ title, image, href = `/shop/${title.toLowerCase()}`, p
         src={image}
         alt=""
         loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition: position }}
       />
@@ -17,7 +23,9 @@ function CategoryBanner({ title, image, href = `/shop/${title.toLowerCase()}`, p
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
 
       <div className="relative pb-16 text-center text-white">
-        <h2 className="font-['Ojuju'] text-3xl md:text-4xl">{title}</h2>
+        <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl">
+          {title}
+        </h2>
         <Link
           to={href}
           aria-label={`Shop ${title}`}

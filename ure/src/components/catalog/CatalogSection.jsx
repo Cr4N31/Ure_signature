@@ -6,7 +6,7 @@ export default function CatalogSection({ title, description, categories, base, p
     <div className="mx-auto max-w-6xl">
       <header className="mb-12 text-center">
         <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[#806338]">Urè / {base.slice(1)}</p>
-        <h1 className="font-['Ojuju'] text-4xl md:text-6xl">{title}</h1>
+        <h1 className="font-['Cormorant_Garamond'] text-4xl md:text-6xl">{title}</h1>
         <div className="mx-auto my-6 h-px w-20 bg-[#B08D57]" />
         <p className="mx-auto max-w-xl leading-relaxed">{description}</p>
       </header>

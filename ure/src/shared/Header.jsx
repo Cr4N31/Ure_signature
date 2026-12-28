@@ -79,20 +79,24 @@ function Header() {
 
   // Turn white while a section marked data-dark sits behind the header.
   useEffect(() => {
-    const check = () =>
-      setOnDark(
-        [...document.querySelectorAll("[data-dark]")].some((el) => {
-          const { top, bottom } = el.getBoundingClientRect();
-          return top <= 40 && bottom >= 40;
-        }),
-      );
-
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      setOnDark([...document.querySelectorAll("[data-dark]")].some((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return top <= 40 && bottom >= 40;
+      }));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -149,7 +153,7 @@ function Header() {
 
       <Link
         to="/"
-        className="font-['Ojuju'] text-3xl font-normal uppercase tracking-[0.18em]"
+        className="font-['Cormorant_Garamond'] text-3xl font-normal uppercase tracking-[0.18em]"
       >
         urè
       </Link>

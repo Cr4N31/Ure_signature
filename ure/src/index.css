@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Ojuju:wght@700&display=swap");
 @import "tailwindcss";
 
 body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
@@ -10,16 +9,16 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
 .intro-loader {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
   overflow: hidden; background: #24170f; color: #f5f0e6;
-  animation: intro-exit 4.6s both;
+  animation: intro-exit 2.4s both;
 }
 .intro-slogan, .intro-mark {
-  grid-area: 1 / 1; font-family: 'Ojuju', sans-serif; text-align: center;
+  grid-area: 1 / 1; font-family: 'Cormorant Garamond', sans-serif; text-align: center;
 }
 .intro-slogan {
   padding: 1rem; font-size: clamp(2rem, 6vw, 5rem);
-  animation: slogan-show 1.9s both;
+  animation: slogan-show 1s both;
 }
-.intro-mark { position: relative; animation: mark-show 4.6s both; }
+.intro-mark { position: relative; animation: mark-show 2.4s both; }
 .intro-word {
   font-size: clamp(4rem, 15vw, 12rem); letter-spacing: .16em;
   line-height: 1.2; padding-left: .16em;
@@ -28,9 +27,9 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
 .intro-vine-left { right: 91%; top: 15%; transform: rotate(180deg); }
 .intro-vine-right { left: 91%; top: 10%; }
 .intro-vine .loader-line {
-  stroke-dasharray: 1; animation: intro-draw 1.6s 2.2s ease-out both;
+  stroke-dasharray: 1; animation: intro-draw 0.85s 1.15s ease-out both;
 }
-.intro-vine .loader-dots { animation: dots-show .4s 3.4s both; }
+.intro-vine .loader-dots { animation: dots-show .4s 1.8s both; }
 @keyframes slogan-show {
   0% { opacity: 0; } 22%, 70% { opacity: 1; } 100% { opacity: 0; }
 }
@@ -60,8 +59,8 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
   pointer-events: all; background: transparent;
 }
 .transition-paint { position: absolute; inset: 0; background: #24170f; }
-.transition-cover .transition-paint { animation: paint-cover .85s ease-in-out both; }
-.transition-open .transition-paint { animation: paint-open .85s ease-in-out both; }
+.transition-cover .transition-paint { animation: paint-cover .36s ease-in-out both; }
+.transition-open .transition-paint { animation: paint-open .36s ease-in-out both; }
 .transition-vine {
   position: absolute; width: min(58vw, 650px); color: #b08d57;
   pointer-events: none; overflow: visible;
@@ -70,9 +69,9 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
 .transition-vine-right { right: -8%; bottom: 20%; transform: rotate(180deg); }
 .transition-vine-top { top: -20%; left: 29%; transform: rotate(90deg); }
 .transition-vine-bottom { bottom: -20%; right: 29%; transform: rotate(-90deg); }
-.transition-cover .loader-line { stroke-dasharray: 1; animation: transition-draw .8s ease-out both; }
-.transition-cover .loader-dots { animation: dots-show .3s .5s both; }
-.transition-open .transition-vine { animation: vine-away .85s ease-in-out both; }
+.transition-cover .loader-line { stroke-dasharray: 1; animation: transition-draw .34s ease-out both; }
+.transition-cover .loader-dots { animation: dots-show .3s .2s both; }
+.transition-open .transition-vine { animation: vine-away .36s ease-in-out both; }
 @keyframes paint-cover {
   from { clip-path: inset(50% 50%); }
   to { clip-path: inset(0); }
@@ -93,14 +92,14 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
 @keyframes vine-enter-right { from { translate: 65% 0; } to { translate: 0 0; } }
 @keyframes vine-enter-top { from { translate: 0 -65%; } to { translate: 0 0; } }
 @keyframes vine-enter-bottom { from { translate: 0 65%; } to { translate: 0 0; } }
-.transition-cover .transition-vine-left { animation: vine-enter-left .85s ease-out both; }
-.transition-cover .transition-vine-right { animation: vine-enter-right .85s ease-out both; }
-.transition-cover .transition-vine-top { animation: vine-enter-top .85s ease-out both; }
-.transition-cover .transition-vine-bottom { animation: vine-enter-bottom .85s ease-out both; }
-.transition-open .transition-vine-left { animation: vine-enter-left .85s ease-in reverse both; }
-.transition-open .transition-vine-right { animation: vine-enter-right .85s ease-in reverse both; }
-.transition-open .transition-vine-top { animation: vine-enter-top .85s ease-in reverse both; }
-.transition-open .transition-vine-bottom { animation: vine-enter-bottom .85s ease-in reverse both; }
+.transition-cover .transition-vine-left { animation: vine-enter-left .36s ease-out both; }
+.transition-cover .transition-vine-right { animation: vine-enter-right .36s ease-out both; }
+.transition-cover .transition-vine-top { animation: vine-enter-top .36s ease-out both; }
+.transition-cover .transition-vine-bottom { animation: vine-enter-bottom .36s ease-out both; }
+.transition-open .transition-vine-left { animation: vine-enter-left .36s ease-in reverse both; }
+.transition-open .transition-vine-right { animation: vine-enter-right .36s ease-in reverse both; }
+.transition-open .transition-vine-top { animation: vine-enter-top .36s ease-in reverse both; }
+.transition-open .transition-vine-bottom { animation: vine-enter-bottom .36s ease-in reverse both; }
 
 
 /* Two sliding panels meet at the center of the screen. */
@@ -116,13 +115,13 @@ body { margin: 0; background: #F5F0E6; color: #0E0C0A; }
   bottom: 0;
   width: 50.1%;
   background: #24170f;
-  will-change: transform;
+
 }
 .transition-paint::before { left: 0; }
 .transition-paint::after { right: 0; }
-.transition-cover .transition-paint::before { animation: close-left .85s ease-in-out both; }
-.transition-cover .transition-paint::after { animation: close-right .85s ease-in-out both; }
-.transition-open .transition-paint::before { animation: close-left .85s ease-in-out reverse both; }
-.transition-open .transition-paint::after { animation: close-right .85s ease-in-out reverse both; }
+.transition-cover .transition-paint::before { animation: close-left .36s ease-in-out both; }
+.transition-cover .transition-paint::after { animation: close-right .36s ease-in-out both; }
+.transition-open .transition-paint::before { animation: close-left .36s ease-in-out reverse both; }
+.transition-open .transition-paint::after { animation: close-right .36s ease-in-out reverse both; }
 @keyframes close-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes close-right { from { transform: translateX(100%); } to { transform: translateX(0); } }

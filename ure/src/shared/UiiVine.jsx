@@ -34,19 +34,32 @@ function UliVine() {
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous = -1;
     const update = () => {
+      frame = 0;
       const el = ref.current;
+      if (!el) return;
       const { top, height } = el.getBoundingClientRect();
       const shown = still.matches ? height : window.innerHeight * 0.85 - top;
-      const hidden = Math.min(Math.max(height - shown, 0), height);
-      el.style.clipPath = `inset(0 0 ${hidden}px 0)`;
+      const hidden = Math.round(Math.min(Math.max(height - shown, 0), height));
+      if (hidden !== previous) {
+        el.style.clipPath = `inset(0 0 ${hidden}px 0)`;
+        previous = hidden;
+      }
     };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    still.addEventListener("change", schedule);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      still.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
     };
   }, [size]);
 

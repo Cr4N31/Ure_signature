@@ -1,17 +1,17 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import IntroLoader from './components/loaders/IntroLoader';
 import PageTransition from './components/loaders/PageTransition';
 import Header from './shared/Header';
 import Footer from './shared/Footer';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import Collections from './pages/Collections';
-import About from './pages/About';
-import Cart from './pages/Cart';
-import Product from './pages/Product';
-import Search from './pages/Search';
+const Shop = lazy(() => import('./pages/Shop'));
+const Collections = lazy(() => import('./pages/Collections'));
+const About = lazy(() => import('./pages/About'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Product = lazy(() => import('./pages/Product'));
+const Search = lazy(() => import('./pages/Search'));
 import { CartProvider } from './shared/CartContext';
 
 function RouteScroll() {
@@ -38,8 +38,8 @@ function App() {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previous; };
   }, [intro]);
-  return <BrowserRouter><CartProvider><RouteScroll /><PageTransition /><div inert={intro} data-intro={intro ? "true" : "false"}><Header />
-    <Routes>
+  return <BrowserRouter><CartProvider><PageTransition /><div inert={intro} data-intro={intro ? "true" : "false"}><Header />
+    <Suspense fallback={<main className="page-shell" aria-busy="true" aria-label="Loading page" />}><RouteScroll /><Routes>
       <Route path="/" element={<Home />} />
       <Route path="/shop" element={<Shop />} />
       <Route path="/shop/:category" element={<Shop />} />
@@ -50,6 +50,6 @@ function App() {
       <Route path="/products/:id" element={<Product />} />
       <Route path="/search" element={<Search />} />
       <Route path="*" element={<main className="page-shell"><h1>Page not found</h1><a href="/">Return home</a></main>} />
-    </Routes><Footer /></div>{intro && <IntroLoader onComplete={finishIntro} />}</CartProvider></BrowserRouter>;
+    </Routes></Suspense><Footer /></div>{intro && <IntroLoader onComplete={finishIntro} />}</CartProvider></BrowserRouter>;
 }
 export default App;

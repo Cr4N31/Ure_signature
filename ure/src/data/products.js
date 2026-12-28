@@ -1,12 +1,16 @@
-// Placeholders: replace with her real products. Each id must be unique.
-const make = (group) =>
-  [1, 2, 3, 4].map((n) => ({
-    id: `${group}-${n}`,
-    name: "Product name",
-    price: "Price",
-    image: `/products/${group}-${n}.jpg`,
-  }));
+import shoeImages from "virtual:shoe-images";
 
-export const bestSellers = make("all");
+// Product details can be replaced with the real names and prices when available.
+const labels = { neutral: "Shoe", men: "Men’s Shoe", women: "Women’s Shoe" };
+const audiences = { neutral: "All", men: "Men", women: "Women" };
+const make = (group) => shoeImages[group].map((image, index) => ({
+  id: `${group}-${index + 1}`,
+  name: `${labels[group]} ${index + 1}`,
+  price: "Price",
+  image,
+  audience: audiences[group],
+}));
+
+export const bestSellers = make("neutral");
 export const menBestSellers = make("men");
 export const womenBestSellers = make("women");
