@@ -21,17 +21,15 @@ function RouteScroll() {
   useEffect(() => {
     if (hash) {
       requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
-    } else window.scrollTo(0, 0);
+    } else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 }
 function App() {
   const [intro, setIntro] = useState(() => {
-    try { return !localStorage.getItem('ure-intro-seen') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-    catch { return false; }
+    return window.location.pathname === '/' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const finishIntro = useCallback(() => {
-    try { localStorage.setItem('ure-intro-seen', '1'); } catch { /* storage unavailable */ }
     setIntro(false);
   }, []);
   useEffect(() => {

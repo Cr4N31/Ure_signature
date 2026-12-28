@@ -361,3 +361,18 @@ body {
     transform: translateX(0);
   }
 }
+
+/* Home page scrolling and section reveals */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-scroll) { scroll-behavior: smooth; }
+  .home-scroll .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .home-scroll .scroll-reveal.scroll-revealed,
+  .home-scroll .scroll-reveal:focus-within {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

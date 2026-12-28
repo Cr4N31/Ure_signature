@@ -30,7 +30,34 @@ function ScrollFade({ children }) {
     };
   }, []);
 
-  return <div ref={ref} className="relative isolate bg-[#B08D57]">{children}</div>;
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const sections = Array.from(element.children).slice(1).filter(
+      section => section.getAttribute('aria-hidden') !== 'true' &&
+        section.getBoundingClientRect().top >= window.innerHeight
+    );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('scroll-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+
+    sections.forEach(section => {
+      section.classList.add('scroll-reveal');
+      observer.observe(section);
+    });
+    return () => {
+      observer.disconnect();
+      sections.forEach(section => section.classList.remove('scroll-reveal', 'scroll-revealed'));
+    };
+  }, []);
+
+  return <div ref={ref} className="home-scroll relative isolate bg-[#B08D57]">{children}</div>;
 }
 
 export default ScrollFade;

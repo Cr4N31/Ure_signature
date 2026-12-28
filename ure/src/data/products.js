@@ -12,6 +12,10 @@ const productDetails = {
       name: "His & Hers",
       price: 25000,
     },
+    denim_collection: {
+      name: "Denim Collection",
+      price: 25000,
+    },
   },
   men: {
     heritage_series: {
@@ -22,6 +26,10 @@ const productDetails = {
   women: {
     neutral_tone_slippers: {
       name: "Neutral Tone Slippers",
+      price: 25000,
+    },
+    nini_slippers: {
+      name: "Nini Slippers",
       price: 25000,
     },
   },
