@@ -1,3 +1,4 @@
+import { useCart } from "./CartContext";
 import { Link } from 'react-router-dom';
 import { createElement, useEffect, useState } from "react";
 import {
@@ -74,6 +75,8 @@ function Dropdown({ name, links }) {
 }
 
 function Header() {
+  const { items } = useCart();
+  const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const [onDark, setOnDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -160,8 +163,9 @@ function Header() {
 
       <div className="flex justify-self-end md:gap-5">
         {actions.map(({ label, href, Icon }) => (
-          <Link key={href} to={href} aria-label={label} className="p-1.5 md:p-2">
+          <Link key={href} to={href} aria-label={label} className="flex items-center gap-1 p-1.5 md:p-2">
             {createElement(Icon, { "aria-hidden": true, size: 20, strokeWidth: 1.5 })}
+            {label === "Cart" && <span aria-hidden="true" className="text-xs">({cartCount})</span>}
           </Link>
         ))}
       </div>

@@ -6,7 +6,7 @@ export function CartProvider({ children }) {
     try { return JSON.parse(localStorage.getItem('ure-cart') || '[]'); }
     catch { return []; }
   });
-  useEffect(() => { localStorage.setItem('ure-cart', JSON.stringify(items)); }, [items]);
+  useEffect(() => { try { localStorage.setItem('ure-cart', JSON.stringify(items)); } catch { /* storage unavailable */ } }, [items]);
   function add(id) {
     setItems(old => old.some(i => i.id === id)
       ? old.map(i => i.id === id ? { ...i, quantity: i.quantity + 1 } : i)
@@ -16,7 +16,8 @@ export function CartProvider({ children }) {
     setItems(old => count <= 0 ? old.filter(i => i.id !== id)
       : old.map(i => i.id === id ? { ...i, quantity: count } : i));
   }
-  return <CartContext.Provider value={{ items, add, quantity }}>{children}</CartContext.Provider>;
+  function clear() { setItems([]); }
+  return <CartContext.Provider value={{ items, add, quantity, clear }}>{children}</CartContext.Provider>;
 }
 // eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => useContext(CartContext);

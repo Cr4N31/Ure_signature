@@ -1,16 +1,48 @@
-import shoeImages from "virtual:shoe-images";
+import shoeFolders from "virtual:shoe-images";
 
-// Product details can be replaced with the real names and prices when available.
-const labels = { neutral: "Shoe", men: "Men’s Shoe", women: "Women’s Shoe" };
+// Optional details keyed by audience and exact folder name.
+// Add the real description, amount in naira, and collection here.
+const productDetails = {
+  neutral: {},
+  men: {
+    heritage_series: {
+      name: "Heritage Series",
+    },
+  },
+  women: {},
+};
+
 const audiences = { neutral: "All", men: "Men", women: "Women" };
-const make = (group) => shoeImages[group].map((image, index) => ({
-  id: `${group}-${index + 1}`,
-  name: `${labels[group]} ${index + 1}`,
-  price: "Price",
-  image,
-  audience: audiences[group],
-}));
+const titleFromFolder = folder => folder
+  .replace(/[_-]+/g, " ")
+  .replace(/\b\w/g, letter => letter.toUpperCase());
 
-export const bestSellers = make("neutral");
-export const menBestSellers = make("men");
-export const womenBestSellers = make("women");
+const slugFromFolder = folder => folder.toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export const formatPrice = amount => "₦" + new Intl.NumberFormat("en-NG", {
+  maximumFractionDigits: 0,
+}).format(amount);
+
+function productsFor(group) {
+  return shoeFolders[group].map(({ folder, images }) => {
+    const details = productDetails[group][folder] || {};
+    const amount = details.amount ?? 65000;
+    return {
+      id: `${group}-${slugFromFolder(folder)}`,
+      folder,
+      name: details.name || titleFromFolder(folder),
+      description: details.description || "Product description coming soon.",
+      collection: details.collection || "",
+      amount,
+      price: formatPrice(amount),
+      image: images[0],
+      images,
+      audience: audiences[group],
+    };
+  });
+}
+
+export const bestSellers = productsFor("neutral");
+export const menBestSellers = productsFor("men");
+export const womenBestSellers = productsFor("women");

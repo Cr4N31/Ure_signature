@@ -32,21 +32,28 @@ function shoeImages() {
         return "export default " + JSON.stringify(images);
       }
       if (id !== resolvedId) return;
-      const images = {};
+      const products = {};
+      const extensions = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+      const isImage = file => file.isFile() && extensions.includes(extname(file.name).toLowerCase());
+      const sortNames = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+      const read = (path) => {
+        try { return readdirSync(path, { withFileTypes: true }); }
+        catch (error) { if (error.code === "ENOENT") return []; throw error; }
+      };
+      const url = (parts) => "/shoes/" + parts.map(encodeURIComponent).join("/");
       for (const group of ["neutral", "men", "women"]) {
-        let files = [];
-        try {
-          files = readdirSync(join(shoeRoot, group), { withFileTypes: true });
-        } catch (error) {
-          if (error.code !== "ENOENT") throw error;
-        }
-        images[group] = files
-          .filter(file => file.isFile() && [".jpg", ".jpeg", ".png", ".webp", ".avif"].includes(extname(file.name).toLowerCase()))
-          .map(file => file.name)
-          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-          .map(name => "/shoes/" + group + "/" + encodeURIComponent(name));
+        products[group] = read(join(shoeRoot, group))
+          .filter(entry => entry.isDirectory())
+          .sort((a, b) => sortNames(a.name, b.name))
+          .map(folder => ({
+            folder: folder.name,
+            images: read(join(shoeRoot, group, folder.name)).filter(isImage)
+              .map(file => file.name).sort(sortNames)
+              .map(name => url([group, folder.name, name])),
+          }))
+          .filter(product => product.images.length > 0);
       }
-      return "export default " + JSON.stringify(images);
+      return "export default " + JSON.stringify(products);
     },
     configureServer(server) {
       server.watcher.add([shoeRoot, galleryRoot]);
@@ -59,7 +66,7 @@ function shoeImages() {
         if (mod) server.moduleGraph.invalidateModule(mod);
         server.ws.send({ type: "full-reload" });
       };
-      server.watcher.on("add", refresh).on("unlink", refresh);
+      server.watcher.on("add", refresh).on("unlink", refresh).on("addDir", refresh).on("unlinkDir", refresh);
     },
   };
 }

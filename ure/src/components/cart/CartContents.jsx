@@ -1,19 +1,39 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../../shared/CartContext";
+import { useCartLines } from "../../shared/useCartLines";
+import { formatPrice } from "../../data/products";
 
-import { Link } from 'react-router-dom';
-import { useCart } from '../../shared/CartContext';
-import { catalog } from '../../data/catalog';
 export default function CartContents() {
-  const { items, quantity } = useCart();
-  if (!items.length) return <div className="py-12 text-center"><p>Your cart is empty.</p><Link className="mt-6 inline-block border-b" to="/shop">Explore the shop</Link></div>;
-  return <ul className="mx-auto max-w-3xl divide-y divide-[#B08D57]">
-    {items.map(i => { const p = catalog.find(p => p.id === i.id); if (!p) return null;
-      return <li key={i.id} className="flex gap-5 py-5">
-        <img src={p.image} alt="" className="h-28 w-24 object-cover" />
-        <div><Link to={'/products/' + p.id} className="underline">{p.name}</Link><p>{p.price}</p>
-          <div className="mt-3 flex items-center gap-3"><button aria-label="Decrease quantity" onClick={() => quantity(i.id, i.quantity - 1)}>−</button><span>{i.quantity}</span><button aria-label="Increase quantity" onClick={() => quantity(i.id, i.quantity + 1)}>+</button>
-          <button className="ml-3 text-sm underline" onClick={() => quantity(i.id, 0)}>Remove</button></div>
+  const lines = useCartLines();
+  const { quantity } = useCart();
+  if (!lines.length) return <div className="py-12 text-center">
+    <p>Your cart is empty.</p><Link className="mt-6 inline-block border-b" to="/shop">Explore the shop</Link>
+  </div>;
+  const subtotal = lines.reduce((sum, line) => sum + line.amount * line.quantity, 0);
+  return <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_300px]">
+    <ul className="divide-y divide-black/20 border-y border-black/20">
+      {lines.map(p => <li key={p.id} className="flex gap-5 py-5">
+        <Link to={"/products/" + p.id} className="shrink-0">
+          <img src={p.image} alt={p.name} loading="lazy" className="aspect-[4/5] w-24 object-cover sm:w-32" />
+        </Link>
+        <div className="flex flex-1 flex-col items-start">
+          <Link to={"/products/" + p.id} className="font-['Cormorant_Garamond'] text-2xl">{p.name}</Link>
+          <p className="mt-1">{p.price}</p>
+          <div className="mt-4 flex items-center border border-black/30">
+            <button type="button" aria-label={"Decrease quantity of " + p.name} className="h-9 w-9" onClick={() => quantity(p.id, p.quantity - 1)}>−</button>
+            <span className="min-w-6 text-center text-sm">{p.quantity}</span>
+            <button type="button" aria-label={"Increase quantity of " + p.name} className="h-9 w-9" onClick={() => quantity(p.id, p.quantity + 1)}>+</button>
+          </div>
+          <button type="button" className="mt-3 text-xs underline" onClick={() => quantity(p.id, 0)}>Remove</button>
         </div>
-      </li>;
-    })}
-  </ul>;
+        <p className="text-sm">{formatPrice(p.amount * p.quantity)}</p>
+      </li>)}
+    </ul>
+    <aside className="self-start border-t border-black/30 pt-5">
+      <div className="flex justify-between"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
+      <p className="mt-3 text-sm text-black/65">Shipping will be confirmed before payment.</p>
+      <Link to="/checkout" className="mt-6 flex min-h-12 items-center justify-center bg-[#0E0C0A] px-5 text-xs uppercase tracking-widest text-white">Proceed to checkout</Link>
+      <Link to="/shop" className="mt-4 block text-center text-sm underline">Continue shopping</Link>
+    </aside>
+  </div>;
 }

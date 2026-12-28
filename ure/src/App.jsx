@@ -12,6 +12,8 @@ const About = lazy(() => import('./pages/About'));
 const Cart = lazy(() => import('./pages/Cart'));
 const Product = lazy(() => import('./pages/Product'));
 const Search = lazy(() => import('./pages/Search'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
 import { CartProvider } from './shared/CartContext';
 
 function RouteScroll() {
@@ -47,6 +49,8 @@ function App() {
       <Route path="/collections/:category" element={<Collections />} />
       <Route path="/about" element={<About />} />
       <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/order-confirmation" element={<OrderConfirmation />} />
       <Route path="/products/:id" element={<Product />} />
       <Route path="/search" element={<Search />} />
       <Route path="*" element={<main className="page-shell"><h1>Page not found</h1><a href="/">Return home</a></main>} />
