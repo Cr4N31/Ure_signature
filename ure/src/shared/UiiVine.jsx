@@ -33,6 +33,7 @@ function UliVine() {
   }, []);
 
   useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 767px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let previous = -1;
@@ -41,8 +42,7 @@ function UliVine() {
       const el = ref.current;
       if (!el) return;
       const { top, height } = el.getBoundingClientRect();
-      const shown = still.matches ? height : window.innerHeight * 0.85 - top;
-      const hidden = Math.round(Math.min(Math.max(height - shown, 0), height));
+      const hidden = Math.round(Math.min(Math.max(height - (window.innerHeight * 0.85 - top), 0), height));
       if (hidden !== previous) {
         el.style.clipPath = `inset(0 0 ${hidden}px 0)`;
         previous = hidden;
@@ -51,14 +51,28 @@ function UliVine() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    still.addEventListener("change", schedule);
+    const sync = () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = -1;
+      if (mobile.matches || still.matches) {
+        if (ref.current) ref.current.style.clipPath = "none";
+        return;
+      }
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      schedule();
+    };
+    sync();
+    mobile.addEventListener("change", sync);
+    still.addEventListener("change", sync);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      still.removeEventListener("change", schedule);
+      mobile.removeEventListener("change", sync);
+      still.removeEventListener("change", sync);
       cancelAnimationFrame(frame);
     };
   }, [size]);
