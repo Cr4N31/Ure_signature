@@ -21,15 +21,26 @@ function UliVine() {
   // Measure the wrapper so the lines start where the hero's lines end.
   useEffect(() => {
     const wrap = ref.current.parentElement;
-    const observer = new ResizeObserver(() => {
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const measure = () => {
+      if (mobile.matches) {
+        setSize(null);
+        return;
+      }
       setSize({
         w: wrap.clientWidth,
         h: wrap.clientHeight,
         hero: wrap.querySelector("section").offsetHeight,
       });
-    });
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(wrap);
-    return () => observer.disconnect();
+    mobile.addEventListener("change", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      mobile.removeEventListener("change", measure);
+    };
   }, []);
 
   useEffect(() => {
@@ -105,7 +116,7 @@ function UliVine() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden text-[#0E0C0A]"
+      className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden text-[#0E0C0A] md:block"
     >
       {size && (
         <svg
