@@ -40,7 +40,7 @@ function shoeImages() {
         try { return readdirSync(path, { withFileTypes: true }); }
         catch (error) { if (error.code === "ENOENT") return []; throw error; }
       };
-      const url = (parts) => "/shoes/" + parts.map(encodeURIComponent).join("/");
+      const url = (parts) => "/shoes/" + parts.map(part => encodeURIComponent(part).replace(/%26/g, "&")).join("/");
       for (const group of ["neutral", "men", "women"]) {
         products[group] = read(join(shoeRoot, group))
           .filter(entry => entry.isDirectory())
@@ -74,5 +74,6 @@ function shoeImages() {
 export default defineConfig({
   plugins: [shoeImages(), react(), tailwindcss()],
 });
+
 
 
